@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bromes Notepads Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --card-dark:#0f1113;
+    --card-light:#ffffff;
+    --accent:#00d4ff;
+    --muted:#9aa4b2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,sans-serif;
+    background:var(--bg);
+    color:#e6eef6;
+    padding:36px;
+    display:flex;
+    justify-content:center;
+  }
+  .wrap{
+    width:min(1100px,96%);
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:28px;
+  }
+  header{
+    grid-column:1/-1;
+    margin-bottom:12px;
+  }
+  header h1{margin:0;font-size:22px;color:#fff}
+  header p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+
+  .card{
+    border-radius:14px;
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    min-height:420px;
+  }
+  .card.light{
+    background:#fff;
+    color:#000;
+    box-shadow:0 0 20px rgba(255,255,255,0.15);
+  }
+  .card.dark{
+    background:linear-gradient(180deg,var(--card-dark),#000);
+    color:#e6eef6;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+  }
+
+  .meta{display:flex;align-items:center;gap:12px}
+  .avatar{
+    width:74px;height:74px;border-radius:14px;display:grid;place-items:center;
+    font-size:28px;font-weight:800;
+  }
+  .card.light .avatar{background:#f6f6f6}
+  .card.dark .avatar{background:#111;color:#fff}
+
+  label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+  textarea{
+    width:100%;
+    min-height:170px;
+    padding:14px;
+    border-radius:10px;
+    font-size:15px;
+    resize:vertical;
+    border:none;
+    outline:none;
+  }
+  .card.light textarea{background:#f9f9f9;color:#000}
+  .card.dark textarea{background:rgba(255,255,255,0.05);color:#fff}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
+  .btn{
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .btn.primary{background:var(--accent);color:#000}
+  .btn.ghost{background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.2)}
+  .btn.warn{background:#ff6b6b;color:#fff}
+  .time{font-size:12px;color:var(--muted);margin-left:auto}
+
+  /* Watermark */
+  .watermark{
+    font-size:11px;
+    opacity:0.6;
+    text-align:center;
+    margin-top:auto;
+  }
+
+  /* Premium */
+  .premium{
+    grid-column:1/-1;
+    text-align:center;
+    margin-top:20px;
+    padding:14px;
+    border:2px dashed var(--accent);
+    border-radius:12px;
+    cursor:pointer;
+  }
+  .premium:hover{background:rgba(0,212,255,0.1)}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>📒 Bromes Notepads</h1>
+      <p>Scrie un mesaj pentru prietenul tău cel mai bun și pentru fostul tău best friend.</p>
+    </header>
+
+    <!-- Best Friend -->
+    <section class="card light" id="cardBest">
+      <div class="meta">
+        <div class="avatar">😇</div>
+        <div>
+          <div><b>Cel mai bun prieten</b></div>
+          <div style="font-size:12px;color:gray">Mesaj unic</div>
+        </div>
+        <div class="time" id="time-best">—</div>
+      </div>
+      <div>
+        <label for="bestMsg">Mesaj</label>
+        <textarea id="bestMsg" placeholder="Scrie ceva frumos..."></textarea>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="saveBest">💾 Salvează</button>
+        <button class="btn ghost" id="clearBest">🗑 Șterge</button>
+        <button class="btn ghost" id="downloadBest">⬇ Descarcă</button>
+        <button class="btn ghost" id="whatsappBest">📲 Trimite pe WhatsApp</button>
+      </div>
+      <div class="watermark">Bromes</div>
+    </section>
+
+    <!-- Ex Best Friend -->
+    <section class="card dark" id="cardEx">
+      <div class="meta">
+        <div class="avatar">😈</div>
+        <div>
+          <div><b>Fostul cel mai bun prieten</b></div>
+          <div style="font-size:12px;color:#aaa">Mesaj unic</div>
+        </div>
+        <div class="time" id="time-ex">—</div>
+      </div>
+      <div>
+        <label for="exMsg">Mesaj</label>
+        <textarea id="exMsg" placeholder="Scrie ce simți..."></textarea>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="saveEx">💾 Salvează</button>
+        <button class="btn ghost" id="clearEx">🗑 Șterge</button>
+        <button class="btn ghost" id="downloadEx">⬇ Descarcă</button>
+        <button class="btn ghost" id="whatsappEx">📲 Trimite pe WhatsApp</button>
+      </div>
+      <div class="watermark">Bromes</div>
+    </section>
+
+    <div class="premium" id="premiumBtn">🌟 Activează Premium (gratis)</div>
+  </div>
+
+<!-- html2canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+let premium=false;
+const bestMsg=document.getElementById('bestMsg');
+const exMsg=document.getElementById('exMsg');
+const timeBest=document.getElementById('time-best');
+const timeEx=document.getElementById('time-ex');
+
+function nowTime(){return new Date().toLocaleString();}
+
+// Load
+window.onload=()=>{
+  bestMsg.value=localStorage.getItem('bestMsg')||'';
+  exMsg.value=localStorage.getItem('exMsg')||'';
+  timeBest.textContent=localStorage.getItem('timeBest')||'—';
+  timeEx.textContent=localStorage.getItem('timeEx')||'—';
+};
+
+// Save
+document.getElementById('saveBest').onclick=()=>{
+  localStorage.setItem('bestMsg',bestMsg.value);
+  const t=nowTime();localStorage.setItem('timeBest',t);
+  timeBest.textContent=t;
+};
+document.getElementById('saveEx').onclick=()=>{
+  localStorage.setItem('exMsg',exMsg.value);
+  const t=nowTime();localStorage.setItem('timeEx',t);
+  timeEx.textContent=t;
+};
+
+// Clear
+document.getElementById('clearBest').onclick=()=>{
+  bestMsg.value='';localStorage.removeItem('bestMsg');
+  timeBest.textContent='—';localStorage.removeItem('timeBest');
+};
+document.getElementById('clearEx').onclick=()=>{
+  exMsg.value='';localStorage.removeItem('exMsg');
+  timeEx.textContent='—';localStorage.removeItem('timeEx');
+};
+
+// Download card
+function downloadCard(cardId,filename){
+  const card=document.getElementById(cardId);
+  if(premium){
+    const wm=card.querySelector('.watermark');
+    if(wm)wm.style.display="none";
+    html2canvas(card,{backgroundColor:null}).then(canvas=>{
+      wm.style.display="";
+      const link=document.createElement('a');
+      link.download=filename;
+      link.href=canvas.toDataURL("image/png");
+      link.click();
+    });
+  } else {
+    html2canvas(card,{backgroundColor:null}).then(canvas=>{
+      const link=document.createElement('a');
+      link.download=filename;
+      link.href=canvas.toDataURL("image/png");
+      link.click();
+    });
+  }
+}
+
+// WhatsApp share
+function shareWhatsApp(cardId){
+  const card=document.getElementById(cardId);
+  if(premium){
+    const wm=card.querySelector('.watermark');
+    if(wm)wm.style.display="none";
+    html2canvas(card,{backgroundColor:null}).then(canvas=>{
+      wm.style.display="";
+      const img=canvas.toDataURL("image/png");
+      const blob=dataURLtoBlob(img);
+      const file=new File([blob],"bromes.png",{type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:"Bromes"}).catch(console.error);
+      } else {
+        alert("Descarcă poza și trimite-o pe WhatsApp manual 📲");
+      }
+    });
+  } else {
+    html2canvas(card,{backgroundColor:null}).then(canvas=>{
+      const img=canvas.toDataURL("image/png");
+      const blob=dataURLtoBlob(img);
+      const file=new File([blob],"bromes.png",{type:"image/png"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:"Bromes"}).catch(console.error);
+      } else {
+        alert("Descarcă poza și trimite-o pe WhatsApp manual 📲");
+      }
+    });
+  }
+}
+function dataURLtoBlob(dataurl){
+  const arr=dataurl.split(','),mime=arr[0].match(/:(.*?);/)[1],
+  bstr=atob(arr[1]),n=bstr.length,u8arr=new Uint8Array(n);
+  while(n--){u8arr[n]=bstr.charCodeAt(n);}
+  return new Blob([u8arr],{type:mime});
+}
+
+// Buttons
+document.getElementById('downloadBest').onclick=()=>downloadCard('cardBest','best_friend.png');
+document.getElementById('downloadEx').onclick=()=>downloadCard('cardEx','ex_best_friend.png');
+document.getElementById('whatsappBest').onclick=()=>shareWhatsApp('cardBest');
+document.getElementById('whatsappEx').onclick=()=>shareWhatsApp('cardEx');
+
+// Premium
+document.getElementById('premiumBtn').onclick=()=>{
+  premium=true;
+  alert("🌟 Felicitări, Premium activat! Watermark-ul Bromes nu va mai apărea pe poze.");
+};
+</script>
+</body>
+</html>

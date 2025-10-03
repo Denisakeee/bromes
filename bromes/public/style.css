@@ -1,0 +1,18 @@
+body {margin:0;font-family:'Orbitron',sans-serif;display:flex;height:100vh;background:#0f0c29;color:#eee;}
+.glow {text-shadow:0 0 10px #0ff,0 0 20px #0ff;}
+.sidebar {width:25%;background:rgba(10,10,25,0.9);border-right:2px solid #0ff;display:flex;flex-direction:column;padding:10px;}
+.sidebar-header {padding:15px;font-size:1.4em;font-weight:bold;text-align:center;color:#0ff;}
+.contact-input {padding:10px;margin-bottom:10px;border:none;border-radius:5px;background:#111;color:#0ff;}
+#contacts .contact {padding:10px;cursor:pointer;border-bottom:1px solid rgba(0,255,255,0.3);}
+#contacts .contact:hover {background:rgba(0,255,255,0.2);color:#0ff;}
+.chat {flex:1;display:flex;flex-direction:column;background:rgba(20,20,35,0.9);}
+.chat-header {padding:15px;font-weight:bold;font-size:1.2em;border-bottom:2px solid #0ff;color:#0ff;}
+.messages {flex:1;padding:15px;overflow-y:auto;}
+.msg {padding:12px 16px;border-radius:12px;margin-bottom:12px;max-width:60%;animation:fadeIn 0.3s;}
+.me {background:rgba(0,255,255,0.2);color:#0ff;margin-left:auto;border:1px solid #0ff;box-shadow:0 0 8px #0ff;}
+.them {background:rgba(255,255,255,0.1);color:#eee;margin-right:auto;border:1px solid #888;}
+@keyframes fadeIn {from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.chat-input {display:flex;border-top:2px solid #0ff;background:rgba(10,10,25,0.95);}
+.chat-input input {flex:1;padding:15px;border:none;background:transparent;color:#0ff;}
+.chat-input button {background:#0ff;color:#000;border:none;padding:0 15px;margin-left:5px;cursor:pointer;font-weight:bold;}
+.chat-input button:hover {background:#00e6e6;}
